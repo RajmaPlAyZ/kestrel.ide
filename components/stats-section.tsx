@@ -1,8 +1,8 @@
 const stats = [
-  { value: "20", label: "days saved on daily builds" },
-  { value: "98%", label: "faster time to market" },
-  { value: "300%", label: "increase in deployments" },
-  { value: "6×", label: "faster to build + deploy" },
+  { value: "Rust", label: "native application core" },
+  { value: "Iced", label: "GPU-accelerated interface" },
+  { value: "wgpu", label: "native rendering backend" },
+  { value: "0", label: "Chromium / WebView layers" },
 ]
 
 export function StatsSection() {

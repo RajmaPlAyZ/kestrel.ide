@@ -1,41 +1,18 @@
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { ArrowDown, ArrowRight } from "lucide-react"
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden border-t border-border/40 bg-card/30 py-24 sm:py-32">
-      <div className="absolute inset-0 flex items-end justify-center overflow-hidden">
-        <div
-          className="w-[200%] h-[70%] origin-bottom animate-floor"
-          style={{
-            background: `
-              linear-gradient(to right, #3a3a3a 2px, transparent 2px),
-              linear-gradient(to bottom, #3a3a3a 2px, transparent 2px)
-            `,
-            backgroundSize: "4rem 4rem",
-            transform: "perspective(500px) rotateX(60deg)",
-            maskImage: "linear-gradient(to top, black 0%, black 50%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to top, black 0%, black 50%, transparent 100%)",
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-mono text-3xl font-bold tracking-tight sm:text-4xl text-balance">
-            Ready to build faster?
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Join thousands of developers shipping products faster with Devflow. Start your free trial today.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" className="w-full sm:w-auto">
-              Start building free
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
-              Talk to sales
-            </Button>
+    <section id="download" className="border-t border-border/50 bg-card/30 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-border/70 bg-background/70 px-6 py-10 text-center sm:px-12 sm:py-14">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Kestrel · v0.4 Native Preview</p>
+          <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight text-balance sm:text-4xl">Run your workspace natively.</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">A Rust + Iced workspace for editing code, coordinating agents, connecting MCP tools and skills, and running embedded terminals.</p>
+          <p id="download-status" className="mt-5 text-sm leading-relaxed text-muted-foreground">The native preview download link has not been provided yet.</p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button size="lg" disabled aria-describedby="download-status">Download Native Preview <ArrowDown data-icon="inline-end" /></Button>
+            <Button asChild size="lg" variant="outline"><a href="#architecture">Explore Architecture <ArrowRight data-icon="inline-end" /></a></Button>
           </div>
         </div>
       </div>

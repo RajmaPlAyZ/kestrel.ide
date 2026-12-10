@@ -1,50 +1,23 @@
 import Link from "next/link"
 
-const footerLinks = {
-  Product: ["Features", "Pricing", "Enterprise", "Changelog"],
-  Resources: ["Documentation", "Guides", "API Reference", "Community"],
-  Company: ["About", "Blog", "Careers", "Contact"],
-  Legal: ["Privacy", "Terms", "Security"],
-}
+const footerLinks = [
+  { label: "Features", href: "#features" },
+  { label: "Keyboard workflow", href: "#developer-experience" },
+  { label: "Native stack", href: "#native-stack" },
+  { label: "Architecture", href: "#architecture" },
+  { label: "Get the preview", href: "#download" },
+]
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/40 bg-background">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground">
-                <span className="text-sm font-bold text-background">D</span>
-              </div>
-              <span className="text-lg font-semibold tracking-tight font-mono">Devflow</span>
-            </Link>
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              A next-generation development platform designed for teams building with modern cloud technologies.
-            </p>
-          </div>
-
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h3 className="text-sm font-semibold">{title}</h3>
-              <ul className="mt-4 space-y-2">
-                {links.map((link) => (
-                  <li key={link}>
-                    <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                      {link}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <footer className="border-t border-border/50 bg-background">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+        <div className="max-w-md">
+          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Kestrel home"><span className="flex size-8 items-center justify-center rounded-md bg-primary font-mono text-sm font-bold text-primary-foreground">K</span><span className="font-mono text-base font-semibold tracking-tight">Kestrel</span></Link>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">A native Rust + Iced workspace for agentic engineering. v0.4 Native Preview.</p>
         </div>
-
-        <div className="mt-12 border-t border-border/40 pt-8">
-          <p className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Devflow. All rights reserved.
-          </p>
-        </div>
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">{footerLinks.map(({ label, href }) => <a key={href} href={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</a>)}</nav>
+        <p className="text-xs text-muted-foreground md:text-right">© {new Date().getFullYear()} Kestrel</p>
       </div>
     </footer>
   )

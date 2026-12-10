@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
@@ -8,9 +8,9 @@ const _geist = Geist({ subsets: ["latin"] })
 const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Devflow — Build. Ship. Scale. Faster.",
+  title: "Kestrel — Native Rust Workspace for Agentic Engineering",
   description:
-    "A next-generation development platform designed for teams building with React, Next.js, and modern cloud technologies.",
+    "Meet Kestrel: a pure native Rust + Iced workspace for code editing, AI agent orchestration, MCP tools, and embedded terminals.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -31,13 +31,19 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: "#101211",
+  width: "device-width",
+  initialScale: 1,
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <body className={`font-sans antialiased`}>
         {children}
         <Analytics />

@@ -1,159 +1,32 @@
-"use client"
+import { AppWindow, Command, CornerDownLeft, FolderOpen, LayoutPanelLeft, Search, Save, Send, Sidebar } from "lucide-react"
 
-import { useState, useEffect, useRef } from "react"
-import { Check, AppWindow } from "lucide-react"
-
-const features = [
-  "Instant environment provisioning",
-  "Live preview and hot reload",
-  "Built-in terminal and Git integration",
-  "Team-ready collaboration tools",
+const shortcuts = [
+  { keys: ["Ctrl", "1–4"], icon: LayoutPanelLeft, label: "Switch layouts", detail: "Split / Agents / Editor / Terminal" },
+  { keys: ["Ctrl", "Alt", "H"], icon: Send, label: "Dispatch selection", detail: "Send editor selection to active agent" },
+  { keys: ["Ctrl", "B"], icon: Sidebar, label: "Project explorer", detail: "Toggle the file tree" },
+  { keys: ["Ctrl", "F"], icon: Search, label: "Find in file", detail: "Search the active editor tab" },
+  { keys: ["Ctrl", "S"], icon: Save, label: "Save changes", detail: "Write edits to disk" },
+  { keys: ["Ctrl", "O"], icon: FolderOpen, label: "Open project", detail: "Jump into a workspace" },
 ]
 
 export function DeveloperExperience() {
-  const [displayedText, setDisplayedText] = useState("")
-  const [isTyping, setIsTyping] = useState(false)
-  const [hasAnimated, setHasAnimated] = useState(false)
-  const [visibleChecks, setVisibleChecks] = useState<number[]>([])
-  const sectionRef = useRef<HTMLElement>(null)
-
-  const fullText = `$ devflow start
-
-✓ Environment ready in 1.2s
-✓ Hot reload enabled
-✓ Preview: https://preview.devflow.app
-
-Ready for development ▸`
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setHasAnimated(true)
-          }
-        })
-      },
-      { threshold: 0.3 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current)
-      }
-    }
-  }, [hasAnimated])
-
-  useEffect(() => {
-    if (!hasAnimated) return
-
-    setDisplayedText("")
-    setIsTyping(true)
-
-    let currentIndex = 0
-    const typingSpeed = 8
-
-    const typeInterval = setInterval(() => {
-      if (currentIndex < fullText.length) {
-        setDisplayedText(fullText.slice(0, currentIndex + 1))
-        currentIndex++
-      } else {
-        clearInterval(typeInterval)
-        setIsTyping(false)
-      }
-    }, typingSpeed)
-
-    return () => clearInterval(typeInterval)
-  }, [fullText, hasAnimated])
-
-  useEffect(() => {
-    if (!hasAnimated) return
-
-    setVisibleChecks([])
-
-    features.forEach((_, index) => {
-      setTimeout(
-        () => {
-          setVisibleChecks((prev) => [...prev, index])
-        },
-        1000 + index * 150,
-      )
-    })
-  }, [hasAnimated])
-
   return (
-    <section ref={sectionRef} id="developer-experience" className="border-y border-border/40 bg-card/30 py-24 sm:py-24">
+    <section id="developer-experience" className="border-y border-border/40 bg-card/30 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <div className="flex items-center gap-2">
-              <AppWindow className="h-4 w-4 text-accent" />
-              <p className="font-mono text-sm font-medium uppercase tracking-wider text-accent">
-                Developer Experience First
-              </p>
-            </div>
-            <h2 className="mt-2 font-mono text-3xl font-bold tracking-tight sm:text-4xl text-balance">
-              Designed around how developers actually work
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Devflow adapts to your workflow — not the other way around. Build once. Run anywhere. Collaborate
-              instantly.
-            </p>
-            <ul className="mt-8 space-y-4">
-              {features.map((feature, index) => (
-                <li key={index} className="flex items-center gap-3">
-                  <div
-                    className={`flex h-6 w-6 items-center justify-center rounded-full bg-accent/20 transition-all duration-300 ${
-                      visibleChecks.includes(index) ? "opacity-100 scale-100" : "opacity-0 scale-50"
-                    }`}
-                  >
-                    <Check className="h-4 w-4 text-accent" />
-                  </div>
-                  <span className="text-foreground">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative">
-            <div
-              className="aspect-video overflow-hidden rounded-2xl border border-border/60 flex flex-col"
-              style={{ backgroundColor: "#141414" }}
-            >
-              <div
-                className="flex h-8 items-center gap-2 border-b border-border/60 px-4 shrink-0"
-                style={{ backgroundColor: "#1a1a1a" }}
-              >
-                <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                <div className="h-3 w-3 rounded-full bg-green-500/80" />
-                <span className="ml-2 text-xs text-muted-foreground">Terminal</span>
-              </div>
-              <div className="p-4 font-mono text-sm flex-1" style={{ backgroundColor: "#0d0d0d" }}>
-                <code className="text-muted-foreground">
-                  {displayedText.split("\n").map((line, i) => (
-                    <span key={i} className="block">
-                      {line.startsWith("$") ? (
-                        <span className="text-accent">{line}</span>
-                      ) : line.startsWith("✓") ? (
-                        <span className="text-green-400">{line}</span>
-                      ) : line.includes("Ready for development") ? (
-                        <span className="text-accent">{line}</span>
-                      ) : (
-                        <span>{line}</span>
-                      )}
-                    </span>
-                  ))}
-                  {isTyping && <span className="inline-block w-2 h-4 bg-accent animate-pulse ml-0.5 align-middle" />}
-                </code>
-              </div>
-            </div>
-          </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="flex items-center justify-center gap-2 text-sm text-accent"><AppWindow className="size-4" /><p className="font-mono font-medium uppercase tracking-wider">Keyboard-first workflow</p></div>
+          <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight text-balance sm:text-4xl">Keep your hands on the work.</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">Move through code, agents, files, and terminals without breaking your flow.</p>
         </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {shortcuts.map(({ keys, icon: Icon, label, detail }) => (
+            <div key={label} className="flex items-start gap-4 rounded-xl border border-border/70 bg-background/60 p-4">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground"><Icon className="size-4" /></div>
+              <div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{label}</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{detail}</p><div className="mt-3 flex gap-1.5">{keys.map((key) => <kbd key={key} className="rounded border border-border bg-card px-1.5 py-1 font-mono text-[10px] text-muted-foreground">{key}</kbd>)}</div></div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 flex items-center justify-center gap-2 font-mono text-[11px] text-muted-foreground"><Command className="size-3.5" /> Shortcut-first by design <CornerDownLeft className="size-3.5" /></p>
       </div>
     </section>
   )

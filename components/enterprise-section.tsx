@@ -1,106 +1,28 @@
-import { Building2, Shield, Users, Headphones, Globe, Lock, BarChart3, Workflow } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Cpu, Gauge, MemoryStick, MonitorX, Workflow } from "lucide-react"
 
-const enterpriseFeatures = [
-  {
-    icon: Shield,
-    title: "Advanced Security",
-    description: "SOC 2 Type II compliant with enterprise-grade security controls and encryption.",
-  },
-  {
-    icon: Users,
-    title: "Unlimited Team Members",
-    description: "Add your entire organization with role-based access control and SSO.",
-  },
-  {
-    icon: Headphones,
-    title: "Dedicated Support",
-    description: "24/7 priority support with a dedicated customer success manager.",
-  },
-  {
-    icon: Globe,
-    title: "Global Infrastructure",
-    description: "Deploy to 100+ edge locations worldwide with 99.99% uptime SLA.",
-  },
-  {
-    icon: Lock,
-    title: "Compliance Ready",
-    description: "HIPAA, GDPR, and PCI-DSS compliant infrastructure out of the box.",
-  },
-  {
-    icon: BarChart3,
-    title: "Advanced Analytics",
-    description: "Deep insights into performance, usage, and cost optimization.",
-  },
-  {
-    icon: Workflow,
-    title: "Custom Workflows",
-    description: "Build custom CI/CD pipelines tailored to your team's needs.",
-  },
-  {
-    icon: Building2,
-    title: "On-Premise Option",
-    description: "Deploy Devflow in your own infrastructure for maximum control.",
-  },
+const comparisons = [
+  { icon: MonitorX, label: "Runtime shell", before: "Tauri · embedded WebView", after: "Pure Rust + Iced" },
+  { icon: Gauge, label: "Rendering", before: "Browser compositor", after: "GPU accelerated with wgpu · 60+ FPS" },
+  { icon: Cpu, label: "Workspace UI", before: "Web-based application layer", after: "Native editor, file tree, and panels" },
+  { icon: Workflow, label: "Terminal", before: "WebView-hosted terminal", after: "Native PTY with iced_term" },
 ]
-
-const logos = ["Stripe", "Notion", "Linear", "Figma", "Vercel", "Supabase"]
 
 export function EnterpriseSection() {
   return (
-    <section id="enterprise" className="py-24 border-t border-border/40 sm:py-24">
+    <section id="architecture" className="border-t border-border/40 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="flex items-center justify-center gap-2 text-sm text-accent">
-            <Building2 className="h-4 w-4" />
-            <span className="font-mono uppercase tracking-wider">Enterprise</span>
-          </div>
-          <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight sm:text-4xl">Built for scale</h2>
-          <p className="mt-4 text-muted-foreground">
-            Trusted by the world's most innovative companies. Get enterprise-grade features, security, and support for
-            your organization.
-          </p>
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="flex items-center justify-center gap-2 text-sm text-accent"><MemoryStick className="size-4" /><span className="font-mono uppercase tracking-wider">Why Native Iced</span></div>
+          <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight text-balance sm:text-4xl">From WebView shell to native workspace.</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">Kestrel moved from Tauri to a pure Rust + Iced application. The interface, editor, project tree, and embedded terminal run as native components—not inside Chromium.</p>
         </div>
-
-        {/* Trusted by logos */}
-        <div className="mx-auto mt-12 max-w-3xl">
-          <p className="text-center text-sm text-muted-foreground mb-6">Trusted by industry leaders</p>
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            {logos.map((logo, index) => (
-              <div key={index} className="font-mono text-lg font-semibold text-muted-foreground/60">
-                {logo}
-              </div>
-            ))}
+        <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-xl border border-border/70 bg-card/40">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-border/70 bg-background/50 px-4 py-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:px-6"><span>Then · Tauri</span><span aria-hidden="true">→</span><span>Now · Native</span></div>
+          <div className="divide-y divide-border/60">
+            {comparisons.map(({ icon: Icon, label, before, after }) => <div key={label} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4 sm:px-6"><div className="flex items-start gap-2.5"><Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" /><div><p className="text-[10px] font-medium text-muted-foreground sm:text-xs">{label}</p><p className="mt-1 text-xs text-muted-foreground sm:text-sm">{before}</p></div></div><span aria-hidden="true" className="font-mono text-muted-foreground">→</span><p className="text-xs font-medium leading-relaxed text-foreground sm:text-sm">{after}</p></div>)}
           </div>
         </div>
-
-        <div className="mx-auto mt-16 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {enterpriseFeatures.map((feature, index) => (
-            <div
-              key={index}
-              className="rounded-xl border border-border/60 bg-[#141414] p-6 transition-all duration-300 scale-100 hover:scale-105 hover:border-accent/40"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                <feature.icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-mono text-sm font-semibold">{feature.title}</h3>
-              <p className="mt-2 text-xs text-muted-foreground">{feature.description}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-16 max-w-2xl rounded-2xl border border-accent/40 bg-gradient-to-b from-accent/10 to-transparent p-8 text-center sm:p-12">
-          <h3 className="font-mono text-xl font-bold">Ready to scale?</h3>
-          <p className="mt-4 text-muted-foreground">
-            Talk to our sales team to learn how Devflow can power your enterprise.
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Button size="lg">Contact Sales</Button>
-            <Button size="lg" variant="outline">
-              Book a Demo
-            </Button>
-          </div>
-        </div>
+        <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-3 rounded-xl border border-border/70 bg-card/30 p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6"><div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary"><Cpu className="size-5 text-primary" /></div><p className="text-sm leading-relaxed text-muted-foreground">Native execution brings instant startup and a lower memory footprint by removing the bundled browser engine. <span className="text-foreground">Everything from editor to PTY stays in Rust.</span></p></div>
       </div>
     </section>
   )

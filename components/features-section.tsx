@@ -1,159 +1,25 @@
-"use client"
-
-import type React from "react"
-
-import { Cloud, Zap, Shield, GitBranch, Globe, Cpu, Database, Layers, Sparkles } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { Bot, Boxes, Code2, GitBranch, RefreshCw, Terminal } from "lucide-react"
 
 const features = [
-  {
-    icon: Cloud,
-    title: "Zero-config cloud environments",
-    description: "Spin up isolated, production-ready environments in seconds without any configuration.",
-  },
-  {
-    icon: Zap,
-    title: "Optimized for modern frameworks",
-    description: "Native support for React, Next.js, and other modern frontend frameworks out of the box.",
-  },
-  {
-    icon: Shield,
-    title: "Secure & isolated setups",
-    description: "Every environment is fully isolated with enterprise-grade security built in.",
-  },
-  {
-    icon: GitBranch,
-    title: "Git-native workflows",
-    description: "Seamless integration with your Git workflow. Branch previews and automated deployments.",
-  },
-  {
-    icon: Globe,
-    title: "Global edge network",
-    description: "Deploy to 100+ edge locations worldwide for ultra-low latency and blazing fast responses.",
-  },
-  {
-    icon: Cpu,
-    title: "Serverless compute",
-    description: "Auto-scaling serverless functions that handle any load without managing infrastructure.",
-  },
-  {
-    icon: Database,
-    title: "Integrated databases",
-    description: "One-click database provisioning with automatic backups and edge replication.",
-  },
-  {
-    icon: Layers,
-    title: "Multi-environment staging",
-    description: "Create unlimited staging environments that mirror production perfectly.",
-  },
+  { icon: Bot, title: "Multi-agent orchestration runtime", description: "Launch, split, focus, and monitor live agent sessions with runtime inventory polling. Send an editor selection to the active agent with Ctrl+Alt+H." },
+  { icon: Boxes, title: "Skills & MCP integration", description: "Extend agents with modular skills, external Model Context Protocol servers, and configurable workflows from your workspace." },
+  { icon: RefreshCw, title: "Live file reload & conflict detection", description: "A 300ms disk watcher reloads edits from agents and CLI tools, with conflict handling when local unsaved changes exist." },
+  { icon: Code2, title: "Full native code editor", description: "Multi-tab editing, undo/redo, Ctrl+F find, line and column navigation, ESLint diagnostics, and a dedicated Problems drawer." },
+  { icon: Terminal, title: "Embedded native terminal", description: "Run PowerShell and agent shells inside the UI. Switch Split, Agents, Editor, and Terminal layouts with Ctrl+1 through Ctrl+4." },
+  { icon: GitBranch, title: "Project & Git workflows", description: "Open recent projects, clone repositories from the welcome screen, manage files with shortcuts, and follow live project-tree changes." },
 ]
 
 export function FeaturesSection() {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [isPaused, setIsPaused] = useState(false)
-  const [isDragging, setIsDragging] = useState(false)
-  const [startX, setStartX] = useState(0)
-  const [scrollLeft, setScrollLeft] = useState(0)
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current
-    if (!scrollContainer) return
-
-    let animationId: number
-    let scrollPosition = scrollContainer.scrollLeft
-
-    const animate = () => {
-      if (!isPaused && !isDragging && scrollContainer) {
-        scrollPosition += 0.5
-        if (scrollPosition >= scrollContainer.scrollWidth / 2) {
-          scrollPosition = 0
-        }
-        scrollContainer.scrollLeft = scrollPosition
-      } else if (scrollContainer) {
-        scrollPosition = scrollContainer.scrollLeft
-      }
-      animationId = requestAnimationFrame(animate)
-    }
-
-    animationId = requestAnimationFrame(animate)
-
-    return () => cancelAnimationFrame(animationId)
-  }, [isPaused, isDragging])
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    const scrollContainer = scrollRef.current
-    if (!scrollContainer) return
-    setIsDragging(true)
-    setStartX(e.pageX - scrollContainer.offsetLeft)
-    setScrollLeft(scrollContainer.scrollLeft)
-  }
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return
-    e.preventDefault()
-    const scrollContainer = scrollRef.current
-    if (!scrollContainer) return
-    const x = e.pageX - scrollContainer.offsetLeft
-    const walk = (x - startX) * 2
-    scrollContainer.scrollLeft = scrollLeft - walk
-  }
-
-  const handleMouseUp = () => {
-    setIsDragging(false)
-  }
-
-  const handleMouseLeave = () => {
-    setIsDragging(false)
-    setIsPaused(false)
-  }
-
-  const duplicatedFeatures = [...features, ...features]
-
   return (
-    <section id="features" className="py-24 sm:py-24">
+    <section id="features" className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl lg:text-center">
-          <div className="flex items-center justify-center gap-2 text-sm text-accent">
-            <Sparkles className="h-4 w-4" />
-            <span className="font-mono uppercase tracking-wider">Built for Modern Development</span>
-          </div>
-          <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight sm:text-4xl text-balance">
-            A platform designed for real-world workflows
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Devflow removes complexity from development environments so teams can focus on building great products.
-          </p>
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="flex items-center justify-center gap-2 text-sm text-accent"><span className="size-1.5 rounded-full bg-primary" /><span className="font-mono uppercase tracking-wider">Six native tools. One workspace.</span></div>
+          <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight text-balance sm:text-4xl">Engineering work stays in flow.</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">Code, agents, tools, and terminals share the same native project context—without a browser shell between them.</p>
         </div>
-
-        <div className="mt-16 relative">
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-
-          <div
-            ref={scrollRef}
-            className={`flex gap-6 overflow-x-auto scrollbar-hide select-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={handleMouseLeave}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onTouchStart={() => setIsPaused(true)}
-            onTouchEnd={() => setIsPaused(false)}
-          >
-            {duplicatedFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className="group relative flex-shrink-0 w-[320px] rounded-2xl border border-border/60 bg-card/50 p-8 transition-all hover:border-border hover:bg-card"
-              >
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary">
-                  <feature.icon className="h-6 w-6 text-foreground" />
-                </div>
-                <h3 className="font-mono text-lg font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-muted-foreground text-sm">{feature.description}</p>
-              </div>
-            ))}
-          </div>
+        <div className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, description }) => <article key={title} className="group rounded-xl border border-border/70 bg-card/50 p-5 transition-colors hover:border-primary/40 hover:bg-card sm:p-6"><div className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"><Icon className="size-5" /></div><h3 className="mt-4 font-mono text-sm font-semibold leading-relaxed text-foreground">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p></article>)}
         </div>
       </div>
     </section>

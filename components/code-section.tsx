@@ -22,7 +22,7 @@ export function CodeSection() {
           <h2 className="mt-4 font-mono text-3xl font-bold tracking-tight text-balance sm:text-4xl">Rust runs the whole workspace.</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">Explore the pieces behind Kestrel’s native interface. Select a module to see how the workspace is composed.</p>
         </div>
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-xl border border-border/70 bg-background/70">
+        <div data-hover-lift className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-xl border border-border/70 bg-background/70">
           <div className="flex flex-wrap items-center gap-1 border-b border-border/70 p-2" role="tablist" aria-label="Native application modules">
             {modules.map(({ id, label, icon: Icon }) => <button key={id} role="tab" aria-selected={active === id} onClick={() => setActive(id)} className={`flex items-center gap-2 rounded-md px-3 py-2 font-mono text-xs transition-colors ${active === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}><Icon className="size-3.5" />{label}</button>)}
           </div>

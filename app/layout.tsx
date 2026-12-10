@@ -13,20 +13,7 @@ export const metadata: Metadata = {
     "Meet Kestrel: a pure native Rust + Iced workspace for code editing, AI agent orchestration, MCP tools, and embedded terminals.",
   generator: "v0.app",
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
+    icon: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Herzed_Logo_256.ico-31Xiu71LVDuZkZoTzBWr5cNQ4zIzEm.x-icon",
     apple: "/apple-icon.png",
   },
 }

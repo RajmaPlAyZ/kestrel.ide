@@ -20,7 +20,7 @@ export function DeveloperExperience() {
         </div>
         <div className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {shortcuts.map(({ keys, icon: Icon, label, detail }) => (
-            <div key={label} className="flex items-start gap-4 rounded-xl border border-border/70 bg-background/60 p-4">
+            <div key={label} data-hover-lift className="flex items-start gap-4 rounded-xl border border-border/70 bg-background/60 p-4">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground"><Icon className="size-4" /></div>
               <div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{label}</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{detail}</p><div className="mt-3 flex gap-1.5">{keys.map((key) => <kbd key={key} className="rounded border border-border bg-card px-1.5 py-1 font-mono text-[10px] text-muted-foreground">{key}</kbd>)}</div></div>
             </div>

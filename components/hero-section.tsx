@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowDown, ArrowUpRight, Bot, Check, ChevronDown, Circle, Code2, Command, FileCode2, Folder, GitBranch, PanelLeft, Play, Plus, Terminal, X } from "lucide-react"
 
 const modes = ["Split", "Agents", "Editor", "Terminal"] as const
@@ -14,6 +14,66 @@ const agentMessages = [
 export function HeroSection() {
   const [mode, setMode] = useState<Mode>("Split")
   const [activeFile, setActiveFile] = useState("main.rs")
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const context = canvas?.getContext("2d")
+    if (!canvas || !context) return
+
+    let frame = 0
+    let animationFrame = 0
+    let width = 0
+    let height = 0
+    const gridSize = 64
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const dots = Array.from({ length: 22 }, (_, index) => ({
+      x: (index * 137) % 1200,
+      y: (index * 83) % 760,
+      phase: index * 0.73,
+      speed: 0.00035 + (index % 5) * 0.00008,
+    }))
+
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect()
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      width = bounds.width
+      height = bounds.height
+      canvas.width = width * ratio
+      canvas.height = height * ratio
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+    }
+
+    const animate = (time: number) => {
+      if (!reducedMotion) animationFrame = window.requestAnimationFrame(animate)
+      if (time - frame < 32) return
+      frame = time
+      context.clearRect(0, 0, width, height)
+      dots.forEach((dot) => {
+        const x = ((dot.x + time * dot.speed * 64) % (width + gridSize))
+        const y = Math.round(dot.y / gridSize) * gridSize
+        const alpha = 0.18 + (Math.sin(time * 0.001 + dot.phase) + 1) * 0.16
+        context.beginPath()
+        context.moveTo(x - 26, y)
+        context.lineTo(x, y)
+        context.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.8})`
+        context.lineWidth = 1.6
+        context.stroke()
+        context.beginPath()
+        context.arc(x, y, 2, 0, Math.PI * 2)
+        context.fillStyle = `rgba(255, 255, 255, ${alpha})`
+        context.fill()
+      })
+    }
+
+    resize()
+    window.addEventListener("resize", resize)
+    animationFrame = window.requestAnimationFrame(animate)
+    return () => {
+      window.removeEventListener("resize", resize)
+      window.cancelAnimationFrame(animationFrame)
+    }
+  }, [])
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -30,14 +90,17 @@ export function HeroSection() {
   const showTerminal = mode === "Split" || mode === "Terminal"
 
   return (
-    <section className="relative overflow-hidden px-4 pb-20 pt-28 sm:px-6 sm:pb-28 sm:pt-36 lg:px-8">
+    <section className="relative isolate overflow-hidden px-4 pb-20 pt-28 sm:px-6 sm:pb-28 sm:pt-36 lg:px-8">
+      <div className="hero-grid absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="hero-glow absolute inset-x-0 top-0 -z-10 mx-auto h-[38rem] max-w-5xl" aria-hidden="true" />
+      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-80" aria-hidden="true" />
       <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
         <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-2 font-mono text-xs text-muted-foreground shadow-sm">
           <span className="size-1.5 rounded-full bg-primary" />
           v0.4 Native Preview <span className="text-border">•</span> Powered by Rust &amp; Iced
         </div>
         <h1 className="max-w-5xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          Pure Native Speed.<br className="hidden sm:block" /> Zero WebView Overhead.
+          <span className="bg-gradient-to-r from-[#ffefba] to-foreground bg-clip-text text-transparent">Pure Native Speed.</span><br className="hidden sm:block" /> <span className="bg-gradient-to-r from-[#e44d26] to-[#f16529] bg-clip-text text-transparent">Zero WebView Overhead.</span>
         </h1>
         <p className="mt-6 max-w-3xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
           Migrated from Tauri to a pure native Rust + Iced GPU-accelerated architecture. Edit code with live disk reload, orchestrate autonomous AI agents, connect MCP tools &amp; skills, and run embedded terminals in one unified workspace.
@@ -53,6 +116,9 @@ export function HeroSection() {
       </div>
 
       <div className="mx-auto mt-16 max-w-7xl overflow-hidden rounded-xl border border-border/80 bg-card/80 text-left shadow-2xl shadow-black/20 sm:mt-20">
+        <div className="flex h-10 items-center gap-5 border-b border-border/50 bg-background/60 px-4 font-mono text-[11px] text-muted-foreground">
+          <span className="flex items-center gap-2 font-semibold text-foreground"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Herzed_Logo_256.ico-31Xiu71LVDuZkZoTzBWr5cNQ4zIzEm.x-icon" alt="" className="size-4 rounded object-contain" />Kestrel</span><span>File</span><span>Edit</span><span>View</span><span>Help</span><span className="ml-auto hidden sm:inline">Zalen</span>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
           <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
             <div className="flex items-center gap-1.5" aria-label="Window controls"><Circle className="size-2.5 fill-current" /><Circle className="size-2.5 fill-current opacity-50" /><Circle className="size-2.5 fill-current opacity-25" /></div>

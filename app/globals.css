@@ -156,3 +156,94 @@
   /* speed from 1.5s to 0.5s (3x faster) */
   animation: moveFloor 0.5s linear infinite;
 }
+
+.hero-grid {
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 8%, black 35%, transparent 100%);
+}
+
+.hero-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgb(228 77 38 / 0.14), transparent 68%),
+    radial-gradient(ellipse at 38% 4%, rgb(255 239 186 / 0.08), transparent 42%);
+  filter: blur(24px);
+  animation: heroGlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  from {
+    transform: translate3d(-2%, -1rem, 0) scale(0.96);
+    opacity: 0.68;
+  }
+  to {
+    transform: translate3d(2%, 1rem, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes logoType {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes logoCaret {
+  50% { border-color: transparent; }
+}
+
+.logo-typewriter {
+  display: inline-block;
+  width: 7ch;
+  overflow: hidden;
+  border-right: 1px solid var(--accent);
+  white-space: nowrap;
+  animation: logoType 1.35s steps(7, end) 0.2s both, logoCaret 0.8s step-end 1.55s 3;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal article,
+.scroll-reveal [data-hover-lift] {
+  transition: transform 260ms ease, border-color 260ms ease, background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.scroll-reveal article:hover,
+.scroll-reveal [data-hover-lift]:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--accent) 42%, var(--border));
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.18);
+}
+
+header a,
+header button,
+.scroll-reveal a,
+.scroll-reveal button {
+  transition: color 200ms ease, background-color 200ms ease, transform 200ms ease, opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-glow,
+  .scroll-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

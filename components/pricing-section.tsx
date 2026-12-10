@@ -70,7 +70,7 @@ export function PricingSection() {
             <div
               key={index}
               className={`relative rounded-xl border p-8 border-transparent ${
-                plan.popular ? "border-accent bg-[#141414] shadow-lg shadow-accent/10" : "border-border/60 bg-[#0f0f0f]"
+                plan.popular ? "border-accent bg-card shadow-lg shadow-accent/10" : "border-border/60 bg-background"
               }`}
             >
               {plan.popular && (

@@ -115,7 +115,7 @@ export function HeroSection() {
           v0.4 Native Preview <span className="text-border">•</span> Powered by Rust &amp; Iced
         </div>
         <h1 className="max-w-5xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          <span className="bg-gradient-to-r from-[#ffefba] to-foreground bg-clip-text text-transparent">Pure Native Speed.</span><br className="hidden sm:block" /> <span className="bg-gradient-to-r from-[#e44d26] to-[#f16529] bg-clip-text text-transparent">Zero WebView Overhead.</span>
+          <span className="bg-gradient-to-r from-primary to-foreground bg-clip-text text-transparent">Pure Native Speed.</span><br className="hidden sm:block" /> <span className="text-foreground">Zero WebView Overhead.</span>
         </h1>
         <p className="mt-6 max-w-3xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
           Migrated from Tauri to a pure native Rust + Iced GPU-accelerated architecture. Edit code with live disk reload, orchestrate autonomous AI agents, connect MCP tools &amp; skills, and run embedded terminals in one unified workspace.

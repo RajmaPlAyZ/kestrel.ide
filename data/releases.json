@@ -1,0 +1,54 @@
+[
+  {
+    "tag": "v1.0.1",
+    "date": "2026-12-14",
+    "preview": false,
+    "notes": "Kestrel 1.0.1 for Windows x64 includes the new wing logo, Home wordmark, and matching app, installer and uninstaller icons. Both executables now report 1.0.1.\n\n- **Kestrel_1.0.1_x64-setup.exe** installs for the current user. Choose whether to add Kestrel to PATH and enable **Open with Kestrel** in File Explorer.\n- **Kestrel_1.0.1_x64.exe** runs directly without installation.\n- The build is unsigned. Windows may display an unknown-publisher warning. Verify downloads with SHA256SUMS.txt.\n\nThe native app includes the editor, Git and change tracking, terminal sessions and embedded Herdr runtime. Local checks passed for 134 tests, x64 static linkage, runtime startup and installer payload integrity.",
+    "files": [
+      {
+        "name": "Kestrel_1.0.1_x64-setup.exe",
+        "size": 14868635,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/Kestrel_1.0.1_x64-setup.exe",
+        "hash": "sha256:15c5634863083706091725f29db7909d783acdedecd76c84ca36554b562b7fa5"
+      },
+      {
+        "name": "Kestrel_1.0.1_x64.exe",
+        "size": 60056064,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/Kestrel_1.0.1_x64.exe",
+        "hash": "sha256:077a5db395a18a0342aafdb3d94c853f5206059336650aabf398d42907d81ea5"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 184,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/SHA256SUMS.txt",
+        "hash": "sha256:1aeaa0a026be6fc7c647792bed56bf27cb6a9aae85017ac379eea95eea59a3be"
+      },
+      {
+        "name": "THIRD-PARTY-LICENSE.txt",
+        "size": 47348,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/THIRD-PARTY-LICENSE.txt",
+        "hash": "sha256:b7163109f37645b98f08831d90d72f1c41148b190dfbb7bf65323beaf849614f"
+      }
+    ]
+  },
+  {
+    "tag": "Preview",
+    "date": "2026-12-10",
+    "preview": true,
+    "notes": "",
+    "files": [
+      {
+        "name": "Kestrel_1.0.0_x64-setup.exe",
+        "size": 13824255,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/Preview/Kestrel_1.0.0_x64-setup.exe",
+        "hash": "sha256:05e0d7f7cedcec6f67cbf9ad8a50d0034780971e0c328747427e2ae501a85f3c"
+      },
+      {
+        "name": "Kestrel_1.0.0_x64.exe",
+        "size": 58250752,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/Preview/Kestrel_1.0.0_x64.exe",
+        "hash": "sha256:3fd00ab5174d0212b4fa150f38939e0e5f129c71c4e1b785785ad515709ca405"
+      }
+    ]
+  }
+]

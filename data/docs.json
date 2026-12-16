@@ -1,0 +1,56 @@
+[
+  [
+    "Installation",
+    "Kestrel runs on 64-bit Windows 10 version 1809 or later, including Windows 11.",
+    "Download the installer from Releases. Run setup under your Windows account and choose a destination. The installer includes the Herdr runtime. Your coding agents need their own CLI installations and accounts.",
+    "Select Add Kestrel to PATH to open projects from a new terminal. Choose Open with Kestrel for folder menus in Explorer. On Windows 11, check Show more options.",
+    "Prefer a portable copy? Download the standalone EXE and launch it directly. To uninstall a setup installation, use Installed apps in Windows Settings."
+  ],
+  [
+    "Open a project",
+    "Use Open project on Home to choose a folder, or Clone repository to start from a Git URL. Install Git first if you plan to clone or inspect Git status.",
+    "With PATH enabled, open a new terminal in the project folder and run the command below. You can also pass a quoted path to a file or folder.",
+    "$kestrel .",
+    "Home lists recent folders. Opening a project starts the embedded runtime. Use the split view to keep the terminal beside your editor."
+  ],
+  [
+    "Agents and terminals",
+    "Kestrel looks for command-line tools on PATH and in npm, WinGet and Scoop locations. Sign in through the CLI you intend to use.",
+    "Use the plus menu to launch an agent or a shell. To add another tool, open Agent settings, choose Add custom agent, enter a name, browse to the executable and put each argument on its own line. Save the launcher.",
+    "Focus the destination terminal before sending code. Select text in the editor and use Send Selection. Check the pasted text before submitting, especially in a shell.",
+    "OpenCode connections let you configure model profiles and MCP endpoints. Check what access a server requests before using it with project data."
+  ],
+  [
+    "Editor and previews",
+    "Open files from Explorer to keep several tabs in the same workspace. Press Ctrl+F to find text and Enter to advance to the next match.",
+    "Press F9 or click the gutter to mark a line. Send Debug pastes the code from the start of the file through that line into the active terminal. The marker controls the excerpt, not execution.",
+    "The editor handles UTF-8 files up to 8 MiB, subject to line limits. Larger text opens in a paged viewer. PNG, JPEG, WebP and SVG have previews. GIFs display a still frame. Switch SVG to source to edit it. Other binary files open as hex."
+  ],
+  [
+    "Review changes",
+    "Changes compares the current workspace with the snapshot taken when you opened the folder. It includes edits from terminals, agents and other editors.",
+    "Select a file to inspect additions and deletions. Review the diff before confirming Undo file. If an open file has both local edits and external changes, compare the disk version before saving.",
+    "Git shows branch and working tree status. A file already modified before you opened the workspace can appear in Git without appearing in Changes."
+  ],
+  [
+    "Verify a download",
+    "Download SHA256SUMS.txt alongside the installer. Open PowerShell in the download folder and run the command below for version 1.0.1.",
+    "$Get-FileHash .\\\\Kestrel_1.0.1_x64-setup.exe -Algorithm SHA256",
+    "Compare the complete hash with the line for that exact filename. If it differs, discard the download and retrieve it again from the official release.",
+    "The 1.0.1 binaries are unsigned. Windows may show an unknown publisher warning. Matching hashes confirm that your file matches the published download. They do not authenticate the publisher."
+  ],
+  [
+    "Troubleshooting",
+    "Command missing after setup? Open a new terminal and check the path below. If it returns nothing, run setup again with PATH enabled.",
+    "$where.exe kestrel",
+    "Agent missing? Run its command in a fresh terminal first. If it works there, restart Kestrel or set the executable explicitly in Agent settings.",
+    "For an OpenCode service port collision, check your running sessions. Choose a free port through OpenCode’s service settings before relaunching. Avoid stopping unknown processes."
+  ],
+  [
+    "Build from source",
+    "Use Windows x64 with Visual Studio C++ Build Tools, Windows SDK, Rust 1.96.1 and Zig 0.16.0. Kestrel uses Iced and WGPU. The terminal uses ConPTY and the embedded Herdr runtime.",
+    "From the repository root, run the PowerShell commands below. The setup script verifies the pinned Zig download. Cargo builds Herdr from the vendored source.",
+    "$. .\\\\scripts\\\\setup-zig.ps1\ncargo build --release --locked",
+    "The executable lands in target/release/kestrel-native.exe. See the repository README for the full test and packaging requirements."
+  ]
+]

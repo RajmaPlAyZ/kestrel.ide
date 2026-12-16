@@ -1,0 +1,193 @@
+[
+  [
+    "Getting started",
+    "Kestrel overview",
+    [
+      "The workspace",
+      "Kestrel is a native Windows editor for projects where people and coding agents work on the same files. A project is a folder on disk. The editor, terminal and change tracker share that folder. Opening a folder starts Herdr, even if you have no agent installed."
+    ],
+    [
+      "Try one edit",
+      "Open a small repository and choose a text file. Press Ctrl+1 for Split. Use the plus menu to open an agent, then select a function and press Ctrl+Alt+H. Check the pasted text and ask the agent for a small change."
+    ],
+    [
+      "Check the result",
+      "When the agent writes the file, press Ctrl+5. Select the filename to compare its saved contents against the project’s opening snapshot. Use Git for a separate view of what differs from your repository. Run your tests in a shell before committing."
+    ]
+  ],
+  [
+    "Getting started",
+    0,
+    [
+      "Upgrade an installation",
+      "Close Kestrel before running a new installer. Check the destination folder and integration choices on the setup screens. Start a fresh terminal after the upgrade. If Windows reports a locked file, close any remaining instance using that installation and retry."
+    ]
+  ],
+  [
+    "Getting started",
+    1,
+    [
+      "Check the working folder",
+      "At a PowerShell prompt, run the following command. The folder should match the root shown in Explorer. A shell can change directories independently of the project.",
+      "$Get-Location"
+    ],
+    [
+      "Paths with spaces",
+      "Quote the entire path, including a filename if you want Kestrel to open a specific file.",
+      "$kestrel \"C:\\Work Projects\\studio\\README.md\""
+    ]
+  ],
+  [
+    "Workbench",
+    "File Explorer",
+    [
+      "Navigate the project",
+      "Press Ctrl+B to show the sidebar and choose Explorer. Expand a folder and click a file to open it. When two tabs have the same name, check the breadcrumb above the editor before saving."
+    ],
+    [
+      "Create a file or folder",
+      "Use the file-plus or folder-plus action beside the project name. Check the destination before naming the item. To bring in a file created by another tool, refresh the tree and expand its parent folder."
+    ],
+    [
+      "Files created by an agent",
+      "Use Changes to locate new files, then open one to inspect the full contents. An empty created file can appear with zero added lines. File creation and line counts describe different things."
+    ]
+  ],
+  [
+    "Workbench",
+    3,
+    [
+      "Resolve conflicting edits",
+      "If an agent writes to a file while your tab has unsaved changes, keep the tab open. Compare your buffer with the disk copy, preserve any text you need, and merge deliberately. Reloading from disk can replace local edits."
+    ],
+    [
+      "Diagnostics",
+      "Open Problems to inspect reported issues. For a project that offers a local ESLint installation, review the workspace before allowing execution. A project’s configuration can run code on your computer."
+    ]
+  ],
+  [
+    "Workbench",
+    "Terminal and panes",
+    [
+      "Runtime and shell tabs",
+      "The Runtime tab contains the embedded Herdr session. Use the plus menu to open a separate shell or agent tab. Use a separate shell for tests so a running agent does not interpret your command as a prompt."
+    ],
+    [
+      "Manage panes",
+      "Split a runtime pane to see two processes at once. Click the intended pane before typing. Right-click the runtime tab or use the session list to rename, focus or close a session. Check for running jobs before closing."
+    ],
+    [
+      "Scroll and focus",
+      "Use the wheel to read earlier output. In an ordinary shell the arrow keys recall commands. Interactive terminal programs can assign their own keys. Return to the bottom before sending text if the prompt is off screen."
+    ]
+  ],
+  [
+    "Workbench",
+    2,
+    [
+      "Custom launcher example",
+      "For a CLI installed outside PATH, use Browse to select its executable. Put each argument on a separate line. Keep the program path out of the arguments field. Start a new tab to test the saved profile."
+    ],
+    [
+      "Test discovery",
+      "Use PowerShell to confirm which executable Windows resolves. Substitute the name of your own CLI. A successful lookup confirms discovery, but the provider may still require sign-in.",
+      "$Get-Command codex"
+    ]
+  ],
+  [
+    "Workbench",
+    4,
+    [
+      "Undo safely",
+      "Open the diff first. An undo can affect edits from several tools in the same file. Copy any changes you intend to keep, then use the per-file action and read the confirmation. Recheck the file on disk before moving on."
+    ]
+  ],
+  [
+    "Workbench",
+    "Git and debug selection",
+    [
+      "Two comparisons",
+      "Git reports repository status, including changes that predate this session. The Changes view starts from the folder as it was when Kestrel opened it. For example, a dirty README can show in Git immediately and stay absent in Changes until edited again."
+    ],
+    [
+      "Confirm the branch",
+      "Run these in a shell inside the project. The first command shows branch and file state. The second shows unstaged changes for a specific file.",
+      "$git status --short --branch\ngit diff -- README.md"
+    ],
+    [
+      "Send through a marker",
+      "Focus your agent, return to the editor and set a marker on line 15 with F9. Send Debug passes lines 1 through 15 to the selected terminal. For a narrower excerpt, use Send Selection instead. Review sensitive values before sending."
+    ]
+  ],
+  [
+    "Embedded runtime",
+    "Herdr integration",
+    [
+      "Build and launch",
+      "Kestrel’s build.rs compiles the vendored Herdr workspace using its own Cargo.lock and the same Windows target and profile. It stages herdr.exe as herdr-runtime.bin. The Rust include_bytes! macro embeds those bytes in the desktop executable."
+    ],
+    [
+      "Session control",
+      "When a project opens, Kestrel prepares the bundled runtime and checks that it is ready. The runtime client requests workspace and tab information and sends operations such as split, focus, rename and close. Windows ConPTY connects terminal processes to the renderer."
+    ],
+    [
+      "Where to investigate",
+      "Start with src/runtime.rs for launch and control requests, src/pty.rs for terminal sessions and src/main.rs for the application’s event handling. Updating a standalone Herdr installation does not update the embedded copy. Rebuild Kestrel after changing its vendored runtime."
+    ]
+  ],
+  [
+    "Reference",
+    "Keyboard shortcuts",
+    [
+      "Workspace",
+      "Ctrl+1   Split view\nCtrl+2   Agents\nCtrl+3   Code editor\nCtrl+4   CLI terminal\nCtrl+5   Group changes\nCtrl+B   Toggle sidebar\nCtrl+O   Open project\nCtrl+`   Editor terminal"
+    ],
+    [
+      "Editor",
+      "Ctrl+F   Find in file\nCtrl+S   Save\nCtrl+Z   Undo\nCtrl+Y   Redo\nCtrl+A   Select all\nCtrl+F5   Save and hot reload"
+    ],
+    [
+      "Agent handoff",
+      "F9   Mark a line for Send Debug\nCtrl+Alt+H   Send selected text to the active terminal"
+    ]
+  ],
+  [
+    "Reference",
+    "Data and recovery",
+    [
+      "Find the recovery folder",
+      "Press Win+R and enter the path below. The Native Preview directory name is retained by the app. Recovery copies and their JSON manifest are stored locally.",
+      "$%LOCALAPPDATA%\\Kestrel\\Native Preview\\recovery"
+    ],
+    [
+      "Restore a version",
+      "Use the manifest to identify the original path and backup. Copy the candidate to a temporary location, compare it against the current file, then merge what you need. The store retains up to 100 backups per path. Keep independent backups for long-term history."
+    ],
+    [
+      "External services",
+      "Agent CLIs can send selected code to their providers. Check the destination tab, remove secrets and review provider settings before sharing a file. Treat custom launchers and MCP servers as software you are authorizing to run."
+    ]
+  ],
+  [
+    "Reference",
+    5
+  ],
+  [
+    "Reference",
+    6
+  ],
+  [
+    "Development",
+    7,
+    [
+      "Check a build",
+      "The verification script expects cargo-audit and Python in addition to the build toolchain. Run it from the repository root. The release flag adds binary checks and a runtime smoke test.",
+      "$.\\scripts\\check.ps1 -Release"
+    ],
+    [
+      "Package Windows builds",
+      "Confirm the version matches in Cargo.toml and assets/kestrel.rc. After the release build succeeds, run the installer script. It writes the setup executable, portable EXE, notices and checksums to target/distribution.",
+      "$.\\scripts\\build-installer.ps1"
+    ]
+  ]
+]

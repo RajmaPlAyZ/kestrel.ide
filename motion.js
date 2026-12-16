@@ -43,7 +43,9 @@ export function motion() {
     duration: 630,
     ease: "outExpo",
   });
+  gsap.set(".bot", { xPercent: -50 });
   gsap.to(".bot", {
+    xPercent: -50,
     yPercent: 9,
     rotation: 4,
     scrollTrigger: {

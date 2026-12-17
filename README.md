@@ -1,6 +1,6 @@
 # Kestrel Web
 
-Open dist/index.html directly, or publish the entire dist folder to a static host. No server API, analytics or runtime CDN is needed. Downloads and repository links go to GitHub.
+Publish the entire dist folder to a static host. On AWS Amplify, `amplify.jsonc` rewrites `/docs`, `/releases` and `/contribute` to their `.html` files, so URLs have no extension. Locally, use `npm start` for the same paths; the build also emits `dist/docs/index.html`, `dist/releases/index.html` and `dist/contribute/index.html` so any static server resolves `/docs`, `/releases` and `/contribute`. No server API, analytics or runtime CDN is needed. Downloads and repository links go to GitHub.
 
 ## Build
 

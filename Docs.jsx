@@ -12,6 +12,7 @@ import {
 import base from "./data/docs.json";
 import guide from "./data/guide.json";
 const slug = (t) => t.toLowerCase().replaceAll(" ", "-");
+const asset = (p) => (globalThis.__BASE__ || "") + p;
 const pages = guide.map(([group, id, ...parts]) => {
   const [title, ...body] = typeof id === "number" ? base[id] : [id];
   if (body.length) parts.unshift(["Getting started", ...body]);
@@ -105,7 +106,7 @@ export function Docs() {
         <button onClick={() => show(!open())}>
           <PanelLeft /> Guides
         </button>
-        <a href="releases.html">Downloads</a>
+        <a href="/releases">Downloads</a>
       </div>
       <div class="manual">
         <aside classList={{ shown: open() }}>
@@ -182,14 +183,14 @@ export function Docs() {
                   )}
                   {index() === 0 && i() === 0 && (
                     <a class="video" href="https://youtu.be/EelVyxJhD38">
-                      <img src="assets/walkthrough.png" alt="" />
+                      <img src={asset("assets/walkthrough.png")} alt="" />
                       <span>
                         <Play /> Watch Kestrel in action
                       </span>
                     </a>
                   )}
                   {index() === 1 && i() === 0 && (
-                    <a class="notes" href="releases.html">
+                    <a class="notes" href="/releases">
                       Choose a Windows download <ArrowRight />
                     </a>
                   )}

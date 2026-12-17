@@ -16,6 +16,7 @@ import {
 import releases from "./data/releases.json";
 import { Docs } from "./Docs";
 import { motion, revealOnChange } from "./motion";
+const asset = (p) => (globalThis.__BASE__ || "") + p;
 const latest = releases.find(
   (r) => !r.preview && r.files.some((f) => f.name.endsWith("-setup.exe")),
 );
@@ -99,7 +100,7 @@ function Workbench() {
       </p>
       <div class="workspace">
         <div class="caption">
-          <img src="assets/kestrel.png" alt="" /> studio <GitBranch /> main{" "}
+          <img src={asset("assets/kestrel.png")} alt="" /> studio <GitBranch /> main{" "}
           <small>Interactive example</small>
         </div>
         <div class="panels">
@@ -122,7 +123,7 @@ function Workbench() {
               {sessions.map(([name, logo], i) => (
                 <button aria-pressed={i === active()} onClick={() => select(i)}>
                   {logo ? (
-                    <img alt="" src={"assets/agents/" + logo + ".svg"} />
+                    <img alt="" src={asset("assets/agents/" + logo + ".svg")} />
                   ) : (
                     <Terminal />
                   )}
@@ -146,7 +147,7 @@ function Workbench() {
       </div>
       <div class="beneath">
         <span>Switch tabs to follow the fix.</span>
-        <a href="docs.html#herdr-integration">
+        <a href="/docs#herdr-integration">
           How the embedded Herdr runtime works <ArrowRight />
         </a>
       </div>
@@ -167,7 +168,7 @@ function History() {
           two agents update the greeting and its test. Switch between the two
           views to see where yesterday’s edit shows up.
         </p>
-        <a href="docs.html#review-changes">
+        <a href="/docs#review-changes">
           Review and undo file edits <ArrowRight />
         </a>
       </div>
@@ -217,7 +218,7 @@ function Home() {
     <>
       <section class="hero">
         <div class="intro">
-          <a class="version" href="releases.html">
+          <a class="version" href="/releases">
             <span />
             Kestrel {latest.tag}
             <ArrowUpRight />
@@ -233,7 +234,7 @@ function Home() {
           </p>
           <div class="actions">
             <DownloadButton />
-            <a class="btn light" href="docs.html">
+            <a class="btn light" href="/docs">
               <BookOpen /> Read docs
             </a>
           </div>
@@ -271,7 +272,7 @@ function Home() {
           {[1, 2, 3, 4].map((n) => (
             <i class={"star s" + n} />
           ))}
-          <img class="bot" src="assets/robot.png" alt="Kestrel robot" />
+          <img class="bot" src={asset("assets/robot.png")} alt="Kestrel robot" />
         </div>
       </section>
       <section class="agents">
@@ -282,11 +283,11 @@ function Home() {
               <span>
                 <img
                   alt=""
-                  src={
+                  src={asset(
                     "assets/agents/" +
-                    name.toLowerCase().replace(" ", "-") +
-                    ".svg"
-                  }
+                      name.toLowerCase().replace(" ", "-") +
+                      ".svg",
+                  )}
                 />
                 {name}
               </span>
@@ -313,7 +314,7 @@ function Home() {
                   <ChevronDown />
                 </summary>
                 <p>{body}</p>
-                <a href={"docs.html#" + slug}>
+                <a href={"/docs#" + slug}>
                   Read the guide <ArrowRight />
                 </a>
               </details>
@@ -435,7 +436,7 @@ function Home() {
             working with a terminal agent.
           </p>
           <a class="video" href="https://youtu.be/EelVyxJhD38">
-            <img src="assets/walkthrough.png" alt="" />
+            <img src={asset("assets/walkthrough.png")} alt="" />
             <span>
               <Play /> Watch walkthrough
             </span>
@@ -477,7 +478,7 @@ function Home() {
       <section class="end">
         <h2>Open your first project.</h2>
         <DownloadButton />
-        <a href="releases.html">
+        <a href="/releases">
           Portable EXE and release notes <ArrowRight />
         </a>
       </section>

@@ -5,6 +5,11 @@
     "build": "npm run build",
     "output_directory": "dist"
   },
+  "routes": {
+    "/docs": { "status": 200, "to": "/docs.html" },
+    "/releases": { "status": 200, "to": "/releases.html" },
+    "/contribute": { "status": 200, "to": "/contribute.html" }
+  },
   "env": {
     "preview": {},
     "production": {}

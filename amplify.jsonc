@@ -2,7 +2,7 @@
   "name": "kestrel",
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build",
+    "build": "npm run sync",
     "output_directory": "dist"
   },
   "routes": {

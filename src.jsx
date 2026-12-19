@@ -20,11 +20,9 @@ const asset = (p) => (globalThis.__BASE__ || "") + p;
 const latest = releases.find(
   (r) => !r.preview && r.files.some((f) => f.name.endsWith("-setup.exe")),
 );
+const installer = latest?.files.find((f) => f.name.endsWith("-setup.exe"));
 const DownloadButton = () => (
-  <a
-    class="btn"
-    href={latest.files.find((f) => f.name.endsWith("-setup.exe")).url}
-  >
+  <a class="btn" href={installer?.url || "/releases"}>
     <Download /> Download for Windows
   </a>
 );
@@ -220,7 +218,7 @@ function Home() {
         <div class="intro">
           <a class="version" href="/releases">
             <span />
-            Kestrel {latest.tag}
+            {latest ? `Kestrel ${latest.tag}` : "Latest releases"}
             <ArrowUpRight />
           </a>
           <h1>

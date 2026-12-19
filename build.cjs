@@ -11,7 +11,7 @@ const web3formsKey = process.env.WEB3FORMS_KEY || "YOUR_WEB3FORMS_ACCESS_KEY";
 const latest = releases.find(
   (r) => !r.preview && r.files.some((a) => a.name.endsWith("-setup.exe")),
 );
-const installer = latest.files.find((f) => f.name.endsWith("-setup.exe"));
+const installer = latest?.files.find((f) => f.name.endsWith("-setup.exe"));
 fs.mkdirSync("dist", { recursive: true });
 fs.cpSync("assets", "dist/assets", { recursive: true });
 for (const [pkg, font] of [

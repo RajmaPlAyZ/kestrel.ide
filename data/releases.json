@@ -1,27 +1,59 @@
 [
   {
+    "tag": "v1.0.2",
+    "date": "2026-12-19",
+    "preview": false,
+    "notes": "# Kestrel 1.0.2 for Windows x64\r\n\r\n## Workspace chat\r\n\r\n- Chat with ChatGPT or OpenRouter in the sidebar or full screen. Search, rename, pin and delete saved chats.\r\n- Select a workspace and ask about your code. Kestrel prioritizes the active selection, files named in your prompt and common entry points.\r\n- **Share code from workspace** defaults to on. Each message without manual attachments can send up to 32 KiB of source excerpts to the provider. Turn it off for private projects. Ignore rules and filename filters cannot detect every secret.\r\n- Attach files manually to supply specific context. Chat is read-only.\r\n\r\n## Install\r\n\r\nRun `Kestrel_1.0.2_x64-setup.exe`. Setup works offline and installs for the current Windows user. Its optional components can be selected independently.\r\n\r\nIf Setup finds an existing Kestrel installation for your Windows account, it shows **Update** and replaces the application in its current folder. Close Kestrel before updating. Your settings, PATH choice and Explorer integration are preserved. This also applies when the installed version already says 1.0.2.\r\n\r\n- **Add Kestrel to PATH (current user)** enables `kestrel .` from a newly opened terminal. Kestrel also accepts a quoted folder or file path.\r\n- **Add Open with Kestrel to Explorer** adds the command to folder and folder-background context menus. In Windows 11, check **Show more options** if the entry is absent from the compact menu.\r\n\r\nUse **Installed apps** in Windows Settings to uninstall. Setup removes the integrations it installed.\r\n\r\n## Portable executable\r\n\r\nRun `Kestrel_1.0.2_x64.exe` to launch directly. See `SHA256SUMS.txt` for file verification and `THIRD-PARTY-LICENSE.txt` for bundled notices.\r\n\r\nWindows downloads are unsigned. Local tests passed. Clean-machine installation and live provider sign-in remain unverified.",
+    "files": [
+      {
+        "name": "Kestrel_1.0.2_x64-setup.exe",
+        "size": 15863676,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.2/Kestrel_1.0.2_x64-setup.exe",
+        "hash": "sha256:6d18d26b393ee743c5805d333a6e26675c63a9d08c1a115738ad6f78e8bd87c9"
+      },
+      {
+        "name": "Kestrel_1.0.2_x64.exe",
+        "size": 63861248,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.2/Kestrel_1.0.2_x64.exe",
+        "hash": "sha256:3e10a67c83cdfe7281f9f4e726422d4033b9ec6a78faf19d50c31549749657d8"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 184,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.2/SHA256SUMS.txt",
+        "hash": "sha256:47b4b4a7362473f79be401f297da7e5a2a9641c66aa894fed42c4448445f85b5"
+      },
+      {
+        "name": "THIRD-PARTY-LICENSE.txt",
+        "size": 47348,
+        "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.2/THIRD-PARTY-LICENSE.txt",
+        "hash": "sha256:b7163109f37645b98f08831d90d72f1c41148b190dfbb7bf65323beaf849614f"
+      }
+    ]
+  },
+  {
     "tag": "v1.0.1",
     "date": "2026-12-14",
     "preview": false,
-    "notes": "Kestrel 1.0.1 for Windows x64 includes the new wing logo, Home wordmark, and matching app, installer and uninstaller icons. Both executables now report 1.0.1.\n\n- **Kestrel_1.0.1_x64-setup.exe** installs for the current user. Choose whether to add Kestrel to PATH and enable **Open with Kestrel** in File Explorer.\n- **Kestrel_1.0.1_x64.exe** runs directly without installation.\n- The build is unsigned. Windows may display an unknown-publisher warning. Verify downloads with SHA256SUMS.txt.\n\nThe native app includes the editor, Git and change tracking, terminal sessions and embedded Herdr runtime. Local checks passed for 134 tests, x64 static linkage, runtime startup and installer payload integrity.",
+    "notes": "# Kestrel 1.0.1 for Windows x64\n\nKestrel 1.0.1 adds Image and Source controls for SVGs. The image preview includes unsaved edits. Files without an image preview or editable text view can be inspected with paged text and hex views. Setup includes refreshed Kestrel artwork.\n\nIn the file explorer, right-click a file or folder to rename it, choose a destination folder, copy its path, or reveal it in Windows File Explorer. Drop an entry on the center of a folder to move it inside. Drop at a line between rows to move it into the indicated parent folder, or onto the project header to move it to the root. The tree sorts entries by name after the move. Select an entry, keep the pointer over the file explorer, and press **Shift+Delete** to confirm permanent deletion. Open editor tabs follow moved files and keep unsaved edits. Moves refuse to overwrite existing files.\n\nThe Explorer filename field now uses the same typography as the file tree and keeps the confirm and cancel buttons aligned in narrow sidebars. Cancel closes the filename field.\n\n## Install\n\nRun `Kestrel_1.0.1_x64-setup.exe`. Setup works offline and installs for the current Windows user. Its optional components can be selected independently.\n\nIf Setup finds an existing Kestrel installation for your Windows account, it shows **Update** and replaces the application in its current folder. Close Kestrel before updating. Your settings, PATH choice and Explorer integration are preserved. This also applies when the installed version already says 1.0.1.\n\n- **Add Kestrel to PATH (current user)** enables `kestrel .` from a newly opened terminal. Kestrel also accepts a quoted folder or file path.\n- **Add Open with Kestrel to Explorer** adds the command to folder and folder-background context menus. In Windows 11, check **Show more options** if the entry is absent from the compact menu.\n\nUse **Installed apps** in Windows Settings to uninstall. Setup removes the integrations it installed.\n\n## Portable executable\n\nRun `Kestrel_1.0.1_x64.exe` to launch directly. See `SHA256SUMS.txt` for file verification and `THIRD-PARTY-LICENSE.txt` for bundled notices.\n\n## Build and verify\n\nUse the Windows verification and packaging commands in [README.md](README.md). See [SECURITY-MAINTENANCE.md](SECURITY-MAINTENANCE.md) for signing and clean-machine acceptance.\r\n\r\nThe Windows binaries are unsigned. Verify them with SHA256SUMS.txt.",
     "files": [
       {
         "name": "Kestrel_1.0.1_x64-setup.exe",
-        "size": 14868635,
+        "size": 14887971,
         "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/Kestrel_1.0.1_x64-setup.exe",
-        "hash": "sha256:15c5634863083706091725f29db7909d783acdedecd76c84ca36554b562b7fa5"
+        "hash": "sha256:ecebd77e49d59e66a866824331de15ca627c7ce5e283684335525f93d69bfedf"
       },
       {
         "name": "Kestrel_1.0.1_x64.exe",
-        "size": 60056064,
+        "size": 60110336,
         "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/Kestrel_1.0.1_x64.exe",
-        "hash": "sha256:077a5db395a18a0342aafdb3d94c853f5206059336650aabf398d42907d81ea5"
+        "hash": "sha256:69e03ad129a0c5ebcc8a090f42155c57719adcca5814165d07e537135f25f449"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 184,
         "url": "https://github.com/RajmaPlAyZ/Kestrel/releases/download/v1.0.1/SHA256SUMS.txt",
-        "hash": "sha256:1aeaa0a026be6fc7c647792bed56bf27cb6a9aae85017ac379eea95eea59a3be"
+        "hash": "sha256:9d2246097d057886412ca8eed8d9c16e6ee5384e478d73ce96e085d82177111e"
       },
       {
         "name": "THIRD-PARTY-LICENSE.txt",

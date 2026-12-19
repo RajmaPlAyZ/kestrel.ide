@@ -8,9 +8,11 @@ Use Node 22+ and npm. Run `npm ci`, then `npm run build`. For a local server, `n
 
 ## Publishing a release
 
-1. Publish a release in RajmaPlAyZ/Kestrel on GitHub. Attach the Windows installer ending in -setup.exe, the portable EXE, checksums and notices. Use a plain first paragraph for the summary and mark test builds as prereleases.
-2. Run `npm run sync`. This refreshes data/releases.json from public releases and rebuilds all pages. The first stable release with an installer supplies the homepage download.
-3. Review the archive, commit the updated data and publish dist again. Regular builds use the saved snapshot.
+1. Publish a release in RajmaPlAyZ/Kestrel on GitHub. Attach the Windows installer ending in `-setup.exe`, the portable EXE, checksums and notices. Use a plain first paragraph for the summary and mark test builds as prereleases.
+2. Deploy the website (push to Git, or redeploy in Amplify). The Amplify build runs `npm run sync`, which fetches public releases from GitHub and rebuilds pages, so the homepage download/release list points at the latest installer.
+3. `data/releases.json` is a committed snapshot used as a fallback when the GitHub API is unavailable during build. Run `npm run sync` locally if you want to refresh and commit that snapshot.
+
+Note: a new release in `RajmaPlAyZ/Kestrel` updates this site on the next website build/deploy. If you want it to update without a website push, add an Amplify webhook/scheduled rebuild or a small GitHub Action that triggers a deploy when a release is published.
 
 ## Editing
 

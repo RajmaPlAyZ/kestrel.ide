@@ -106,7 +106,7 @@ export function Docs() {
         <button onClick={() => show(!open())}>
           <PanelLeft /> Guides
         </button>
-        <a href="/releases">Downloads</a>
+        <a href={asset("releases/")}>Downloads</a>
       </div>
       <div class="manual">
         <aside classList={{ shown: open() }}>
@@ -190,7 +190,7 @@ export function Docs() {
                     </a>
                   )}
                   {index() === 1 && i() === 0 && (
-                    <a class="notes" href="/releases">
+                    <a class="notes" href={asset("releases/")}>
                       Choose a Windows download <ArrowRight />
                     </a>
                   )}

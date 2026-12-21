@@ -54,7 +54,7 @@ function shell(file, title, content, base = "") {
     .join(
       "",
     )}</nav><a class="git" href="${repo}">GitHub ${icon("arrow-up-right")}</a><button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav">${icon("menu")}</button></header>
-<main>${content}</main><footer>${brand(base)}<a href="${href("docs", base)}">Documentation</a><a href="${href("releases", base)}">Releases</a><a href="${href("contribute", base)}">Contribute</a><a href="${repo}/issues">Report an issue ${icon("arrow-up-right")}</a></footer></body></html>`;
+<main>${typeof content === "function" ? content(base) : content}</main><footer>${brand(base)}<a href="${href("docs", base)}">Documentation</a><a href="${href("releases", base)}">Releases</a><a href="${href("contribute", base)}">Contribute</a><a href="${repo}/issues">Report an issue ${icon("arrow-up-right")}</a></footer></body></html>`;
 }
 function page(file, title, content) {
   fs.writeFileSync(`dist/${file}.html`, shell(file, title, content));
@@ -68,12 +68,16 @@ page("docs", "Documentation", "<div id=app></div>");
 page(
   "releases",
   "Releases",
-  `<article class="archive"><h1>Releases</h1><p>Windows x64 - <a href="/docs#verify-a-download">How to verify your download</a></p>${releases.map((r) => `<section><h2>${esc(r.tag)} ${r === latest ? "<small>Latest</small>" : ""}<time>${esc(r.date)}</time></h2><p>${esc(r.notes.split("\n")[0] || "Early preview of Kestrel for Windows.").replaceAll("**", "")}</p>${r === latest ? "<p>Unsigned build. Windows may show an unknown publisher warning.</p>" : ""}${r.files.map((a) => `<a class="file" href="${esc(a.url)}">${icon("download")}<span>${esc(a.name)}</span><small>${a.size < 1000 ? a.size + " B" : a.size > 1e6 ? (a.size / 1e6).toFixed(1) + " MB" : Math.ceil(a.size / 1000) + " KB"}</small></a>`).join("")}<a class="notes" href="${repo}/releases/tag/${encodeURIComponent(r.tag)}">Full release notes ${icon("arrow-up-right")}</a></section>`).join("")}</article>`,
+  (base) => `<article class="archive"><h1>Releases</h1><p>Windows x64 - <a href="${href("docs", base)}#verify-a-download">How to verify your download</a></p>${releases.map((r) => `<section><h2>${esc(r.tag)} ${r === latest ? "<small>Latest</small>" : ""}<time>${esc(r.date)}</time></h2><p>${esc(r.notes.split("\n")[0] || "Early preview of Kestrel for Windows.").replaceAll("**", "")}</p>${r === latest ? "<p>Unsigned build. Windows may show an unknown publisher warning.</p>" : ""}${r.files.map((a) => `<a class="file" href="${esc(a.url)}">${icon("download")}<span>${esc(a.name)}</span><small>${a.size < 1000 ? a.size + " B" : a.size > 1e6 ? (a.size / 1e6).toFixed(1) + " MB" : Math.ceil(a.size / 1000) + " KB"}</small></a>`).join("")}<a class="notes" href="${repo}/releases/tag/${encodeURIComponent(r.tag)}">Full release notes ${icon("arrow-up-right")}</a></section>`).join("")}</article>`,
 );
 page(
   "contribute",
   "Contribute",
-  `<article class="archive join">
+  web3formsKey === "YOUR_WEB3FORMS_ACCESS_KEY"
+    ? `<article class="archive join"><h1>Build Kestrel with us.</h1>
+       <p class="lead">Tell us which part of Kestrel you’d like to improve. Include a link to your work or a short description of the issue.</p>
+       <a class="btn" href="mailto:work.aryankaul@gmail.com?subject=Kestrel%20contribution">Email the team ${icon("arrow-up-right")}</a></article>`
+    : `<article class="archive join">
   <h1>Build Kestrel with us.</h1>
   <p class="lead">Tell us how you want to help. We read every submission and follow up by email.</p>
   <form class="join-form" id="join-form" action="https://api.web3forms.com/submit" method="POST">

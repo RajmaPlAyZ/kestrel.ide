@@ -1,0 +1,5 @@
+name: kestrel_web_server
+environment:
+  sdk: ^3.12.0
+dependencies:
+  serverpod: ^4.2.0

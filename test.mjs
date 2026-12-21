@@ -15,6 +15,12 @@ try {
     for (const page of ["index", "docs", "releases"]) {
       await p.goto(pathToFileURL("dist/" + page + ".html").href);
       await p.evaluate(() => document.fonts.ready);
+      if (width === 1366) {
+        const root = pathToFileURL("dist/").href;
+        for (const url of await p.locator("a[href]").evaluateAll((links) =>
+          links.map((link) => link.href).filter((url) => url.startsWith("file:")),
+        )) assert(url.startsWith(root), page + " links outside the site: " + url);
+      }
       if (width === 1366 || width === 390)
         await p.screenshot({ path: page + width + ".local.png" });
       assert(
@@ -39,6 +45,11 @@ try {
           await p.click("#menu");
           assert(await p.isVisible("nav"));
         }
+        for (const expected of ["OpenCode", "Antigravity", "Antigravity"]) {
+          await p.click("#team .btn");
+          assert.equal(await p.innerText("#team strong"), expected);
+        }
+        assert.equal(await p.innerText("#team .roundSteps [aria-pressed=true]"), "1. Lead");
         await p.click(".sessions button:nth-child(2)");
         assert((await p.innerText(".source")).includes("greet.test.ts"));
         await p.click(".sessions button:last-child");

@@ -22,7 +22,7 @@ const latest = releases.find(
 );
 const installer = latest?.files.find((f) => f.name.endsWith("-setup.exe"));
 const DownloadButton = () => (
-  <a class="btn" href={installer?.url || "/releases"}>
+  <a class="btn" href={installer?.url || "releases/"}>
     <Download /> Download for Windows
   </a>
 );
@@ -82,6 +82,42 @@ const sessions = [
     "PASS  tests/greet.test.ts\n  ✓ empty name\n\nTests: 1 passed, 1 total",
   ],
 ];
+const round = [
+  ["Lead", "Antigravity", "Handle an empty name in greet().", 'I added a fallback for empty strings. The greeting now reads “Hello, friend”.', "Share report for review"],
+  ["Review", "OpenCode", "Check the lead’s change for edge cases.", "A name made of spaces still passes the check. Trim it first and test both cases.", "Send reviews to lead"],
+  ["Refine", "Antigravity", "Use the reviewer’s feedback.", "I trimmed the input and added tests for empty and whitespace-only names. Check the diff before committing.", "Restart example"],
+];
+
+function Team() {
+  const [stage, setStage] = createSignal(0);
+  const current = () => round[stage()];
+  return (
+    <section class="tour history" id="team">
+      <div>
+        <h2>One agent writes.<br /><em>Another reviews.</em></h2>
+        <p>Open Team in Chat and pick a lead. You decide when to share
+          its report with reviewers and whether to send their findings back for another pass.</p>
+        <p>Prefer a conversation? Ask ChatGPT or OpenRouter about a file
+          or selection in your workspace.</p>
+        <a href="docs/#agent-team">Set up your agent team <ArrowRight /></a>
+      </div>
+      <div class="round">
+        <div class="roundSteps" aria-label="Example review stages">
+          <For each={round}>{([role], i) =>
+            <button aria-pressed={stage() === i()} onClick={() => setStage(i())}>{i()+1}. {role}</button>
+          }</For>
+        </div>
+        <div aria-live="polite">
+          <p>{current()[2]}</p>
+          <strong>{current()[1]}</strong>
+          <p>{current()[3]}</p>
+        </div>
+        <button class="btn" onClick={() => setStage((stage()+1)%round.length)}>{current()[4]}</button>
+        <small>Interactive example. No agents run here.</small>
+      </div>
+    </section>
+  );
+}
 function Workbench() {
   const [active, select] = createSignal(0);
   revealOnChange(active, ".sessions [aria-live] > *, .source pre");
@@ -145,7 +181,7 @@ function Workbench() {
       </div>
       <div class="beneath">
         <span>Switch tabs to follow the fix.</span>
-        <a href="/docs#herdr-integration">
+        <a href="docs/#herdr-integration">
           How the embedded Herdr runtime works <ArrowRight />
         </a>
       </div>
@@ -166,7 +202,7 @@ function History() {
           two agents update the greeting and its test. Switch between the two
           views to see where yesterday’s edit shows up.
         </p>
-        <a href="/docs#review-changes">
+        <a href="docs/#review-changes">
           Review and undo file edits <ArrowRight />
         </a>
       </div>
@@ -216,7 +252,7 @@ function Home() {
     <>
       <section class="hero">
         <div class="intro">
-          <a class="version" href="/releases">
+          <a class="version" href="releases/">
             <span />
             {latest ? `Kestrel ${latest.tag}` : "Latest releases"}
             <ArrowUpRight />
@@ -227,12 +263,12 @@ function Home() {
             <em>in one workspace.</em>
           </h1>
           <p>
-            Kestrel is a native Windows IDE. Run multiple AI agents beside your
-            code and review their edits before you commit.
+            In Kestrel for Windows, give one agent a task, ask another to review
+            it and check the diff before you commit.
           </p>
           <div class="actions">
             <DownloadButton />
-            <a class="btn light" href="/docs">
+            <a class="btn light" href="docs/">
               <BookOpen /> Read docs
             </a>
           </div>
@@ -274,25 +310,13 @@ function Home() {
         </div>
       </section>
       <section class="agents">
-        <p>Works with your installed CLIs</p>
+        <p>Agent Team detects these installed tools</p>
         <div>
-          {["Codex", "Claude", "Gemini", "OpenCode", "GitHub Copilot"].map(
-            (name) => (
-              <span>
-                <img
-                  alt=""
-                  src={asset(
-                    "assets/agents/" +
-                      name.toLowerCase().replace(" ", "-") +
-                      ".svg",
-                  )}
-                />
-                {name}
-              </span>
-            ),
-          )}
+          <span>Codex</span><span>Antigravity</span><span>OpenCode</span>
+          <span>Kiro CLI</span><span>Claude</span>
         </div>
       </section>
+      <Team />
       <Workbench />
       <section class="tour" id="workflow">
         <h2>
@@ -312,7 +336,7 @@ function Home() {
                   <ChevronDown />
                 </summary>
                 <p>{body}</p>
-                <a href={"/docs#" + slug}>
+                <a href={"docs/#" + slug}>
                   Read the guide <ArrowRight />
                 </a>
               </details>
@@ -476,7 +500,7 @@ function Home() {
       <section class="end">
         <h2>Open your first project.</h2>
         <DownloadButton />
-        <a href="/releases">
+        <a href="releases/">
           Portable EXE and release notes <ArrowRight />
         </a>
       </section>

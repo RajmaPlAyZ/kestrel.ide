@@ -1,0 +1,10 @@
+apiServer:
+  port: 8080
+  publicHost: aryankaul-hackverse.api.serverpod.space
+  publicPort: 443
+  publicScheme: https
+webServer:
+  port: 8082
+  publicHost: aryankaul-hackverse.serverpod.space
+  publicPort: 443
+  publicScheme: https

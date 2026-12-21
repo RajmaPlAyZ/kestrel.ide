@@ -760,3 +760,15 @@ html.lenis body {
     grid-column: auto;
   }
 }
+
+#team > * { min-width: 0; }
+.round { background: #26203c; color: white; border-radius: 22px; padding: clamp(18px, 3vw, 36px); }
+.roundSteps { display: flex; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #554e6d; }
+.roundSteps button { padding: 9px 4px; color: #cdc5e1; border-bottom: 3px solid transparent; }
+.roundSteps button:hover, .roundSteps button[aria-pressed=true] { color: white; border-color: #c9affa; }
+.round strong { color: #d5bcff; }
+#team .round p { font-size: 17px; line-height: 1.5; color: white; }
+#team .round strong + p { margin-top: 5px; }
+.round .btn { font-size: 15px; background: #e2d6ff; color: #211735; padding: 12px 17px; white-space: normal; }
+.round small { display: block; margin-top: 15px; color: #cdc5e1; }
+.round button:focus-visible { outline: 2px solid white; outline-offset: 3px; }

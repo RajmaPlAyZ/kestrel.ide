@@ -39,6 +39,46 @@
   ],
   [
     "Workbench",
+    "Agent Team",
+    [
+      "Run the lead",
+      "Open a trusted project and check Git for existing changes. Choose Chat > Team, pick a lead, describe a small task and choose Run lead. Team uses your installed tools and their accounts. You can skip connecting a Chat provider."
+    ],
+    [
+      "Review in parallel",
+      "Read the lead report and choose reviewers. Share report for review sends the task and report to those providers. Reviewers share the working directory. They are asked to avoid edits, but their permissions still apply."
+    ],
+    [
+      "Refine and inspect",
+      "Choose Send reviews to lead for a fresh pass. Check Changes and Git, then run your tests. Copy reports you want to keep before choosing New task, changing projects or exiting."
+    ],
+    [
+      "Automatic sessions",
+      "Codex uses its app server. Antigravity and OpenCode use ACP. Kiro CLI needs ACP support for explicitly untrusted workspaces. Refresh the list and hover over a tool to check its path. Detection does not confirm sign-in."
+    ],
+    [
+      "Manual handoff",
+      "Claude and script launchers use manual handoff. If a session stalls, inspect Changes before retrying. Choose Open in Runtime, handle sign-in or trust prompts yourself, then confirm the agent is ready. Use Copy task, paste into the agent, submit and choose Collect report when finished."
+    ]
+  ],
+  [
+    "Workbench",
+    "Workspace chat",
+    [
+      "Start a conversation",
+      "Open Chat from the sidebar. Choose ChatGPT or OpenRouter, complete sign-in in your browser and select a model. Use Choose workspace to associate the conversation with a folder."
+    ],
+    [
+      "Control what you share",
+      "Workspace code sharing can send snippets automatically when you have no attachments. Turn it off for sensitive projects. Review the selected files or editor selection before sending. Provider limits and account permissions apply."
+    ],
+    [
+      "Return to a chat",
+      "Use New chat to start a separate thread. Search recent chats to reopen a conversation. Team reports are separate and temporary."
+    ]
+  ],
+  [
+    "Workbench",
     "File Explorer",
     [
       "Navigate the project",

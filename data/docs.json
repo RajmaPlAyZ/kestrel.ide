@@ -34,10 +34,10 @@
   ],
   [
     "Verify a download",
-    "Download SHA256SUMS.txt alongside the installer. Open PowerShell in the download folder and run the command below for version 1.0.1.",
-    "$Get-FileHash .\\\\Kestrel_1.0.1_x64-setup.exe -Algorithm SHA256",
+    "If you downloaded an earlier 1.0.2 build, download the refreshed files from commit 50ccf822. Download SHA256SUMS.txt alongside the installer. Open PowerShell in the download folder and run the command below for version 1.0.2.",
+    "$Get-FileHash .\\\\Kestrel_1.0.2_x64-setup.exe -Algorithm SHA256",
     "Compare the complete hash with the line for that exact filename. If it differs, discard the download and retrieve it again from the official release.",
-    "The 1.0.1 binaries are unsigned. Windows may show an unknown publisher warning. Matching hashes confirm that your file matches the published download. They do not authenticate the publisher."
+    "The 1.0.2 binaries are unsigned. Windows may show an unknown publisher warning. Matching hashes confirm that your file matches the published download. They do not authenticate the publisher."
   ],
   [
     "Troubleshooting",

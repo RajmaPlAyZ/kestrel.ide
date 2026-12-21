@@ -14,7 +14,23 @@ class _Protocol extends DatabaseSerializationManager {
 }
 
 Future<void> main(List<String> args) async {
-  final pod = Serverpod(args, _Protocol(), _Endpoints());
+  // Cloud supplies database settings even for a static site. Only use HTTP.
+  final pod = Serverpod(
+    args,
+    _Protocol(),
+    _Endpoints(),
+    configOverride: (c) => ServerpodConfig(
+      apiServer: c.apiServer,
+      webServer: c.webServer,
+      insightsServer: c.insightsServer,
+      runMode: c.runMode,
+      serverId: c.serverId,
+      role: c.role,
+      loggingMode: c.loggingMode,
+      serviceSecret: c.serviceSecret,
+      healthCheckSecrets: c.healthCheckSecrets,
+    ),
+  );
   for (final page in ['', 'docs', 'releases', 'contribute']) {
     pod.webServer.addRoute(
       StaticRoute.file(File('assets/$page/index.html')),
